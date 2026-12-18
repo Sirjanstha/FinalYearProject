@@ -10,6 +10,6 @@ function Button({ children, type = "button", onClick }) {
       </button>
     );
   }
-  
+
   export default Button;
   
