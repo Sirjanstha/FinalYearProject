@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 
-function PasswordInput() {
+function PasswordInput({ value, onChange }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -13,8 +13,10 @@ function PasswordInput() {
           type={showPassword ? "text" : "password"}
           id="password"
           name="password"
+          value={value}
+          onChange={onChange}
           placeholder="Create a password"
-          minLength="8"
+          minLength={8}
           required
         />
 

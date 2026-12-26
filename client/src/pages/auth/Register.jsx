@@ -1,16 +1,56 @@
 
+import { useState } from "react";
+
 import AuthLayout from "../../layouts/AuthLayout";
 import Input from "../../components/common/Input";
 import Button from "../../components/common/Button";
 import PasswordInput from "../../components/auth/PasswordInput";
+import { registerUser } from "../../services/authService";
 
 import "./Register.css";
 
 function Register() {
-  const handleSubmit = (e) => {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    password: "",
+  });
+
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    alert("Registration form submitted!");
+    setError("");
+    setMessage("");
+    setLoading(true);
+
+    try {
+      const response = await registerUser(formData);
+
+      setMessage(response.message);
+
+      setFormData({
+        fullName: "",
+        email: "",
+        password: "",
+      });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -30,8 +70,10 @@ function Register() {
         <form onSubmit={handleSubmit}>
           <Input
             label="Full name"
-            name="fullname"
+            name="fullName"
             placeholder="Enter your full name"
+            value={formData.fullName}
+            onChange={handleChange}
           />
 
           <Input
@@ -39,24 +81,37 @@ function Register() {
             name="email"
             type="email"
             placeholder="you@example.com"
+            value={formData.email}
+            onChange={handleChange}
           />
 
-          <PasswordInput />
+          <PasswordInput
+            value={formData.password}
+            onChange={handleChange}
+          />
 
           <div className="terms">
-            <input
-              type="checkbox"
-              id="terms"
-              required
-            />
+            <input type="checkbox" id="terms" required />
 
             <label htmlFor="terms">
               I agree to the Terms of Service and Privacy Policy.
             </label>
           </div>
 
-          <Button type="submit">
-            Create my account
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          {message && (
+            <p className="form-success" role="status">
+              {message}
+            </p>
+          )}
+
+          <Button type="submit" disabled={loading}>
+            {loading ? "Creating account..." : "Create my account"}
           </Button>
         </form>
 
