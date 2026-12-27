@@ -1,0 +1,21 @@
+.submit-button {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: #216e54;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .submit-button:hover {
+    background: #18583f;
+  }
+  
+  .submit-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }

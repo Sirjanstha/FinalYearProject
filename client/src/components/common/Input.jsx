@@ -1,13 +1,6 @@
+import './Input.css';
 
-function Input({
-  label,
-  type = "text",
-  placeholder,
-  name,
-  value,
-  onChange,
-  required = true,
-}) {
+function Input({ label, type = 'text', placeholder, name, value, onChange, required = true }) {
   return (
     <div className="form-group">
       <label htmlFor={name}>{label}</label>

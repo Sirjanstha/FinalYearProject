@@ -1,5 +1,5 @@
-
-import { useState } from "react";
+import { useState } from 'react';
+import './PasswordInput.css';
 
 function PasswordInput({ value, onChange }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -10,7 +10,7 @@ function PasswordInput({ value, onChange }) {
 
       <div className="password-wrapper">
         <input
-          type={showPassword ? "text" : "password"}
+          type={showPassword ? 'text' : 'password'}
           id="password"
           name="password"
           value={value}
@@ -24,15 +24,13 @@ function PasswordInput({ value, onChange }) {
           type="button"
           className="password-toggle"
           onClick={() => setShowPassword(!showPassword)}
-          aria-label={showPassword ? "Hide password" : "Show password"}
+          aria-label={showPassword ? 'Hide password' : 'Show password'}
         >
-          {showPassword ? "Hide" : "Show"}
+          {showPassword ? 'Hide' : 'Show'}
         </button>
       </div>
 
-      <small className="password-hint">
-        Use 8 or more characters, including a number.
-      </small>
+      <small className="password-hint">Use 8 or more characters, including a number.</small>
     </div>
   );
 }

@@ -1,0 +1,31 @@
+.form-group {
+    margin-bottom: 19px;
+  }
+  
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #243a35;
+    font-weight: 500;
+  }
+  
+  .form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #dce5e0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: #19332e;
+    background-color: #fff;
+  }
+  
+  .form-group input:focus {
+    border-color: #26765c;
+  }
+  
+  .form-group input::placeholder {
+    color: #879590;
+  }
